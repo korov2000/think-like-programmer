@@ -34,20 +34,3 @@ if (!Number(number)) {
 		console.log("Number is not valid!");
 	}
 }
-
-
-/* rješenje iz knjige *************************************************/
-
-// solution for calculating double digits
-function doubleDigitValue (digit) {
-	doubleDigit = digit * 2;
-	let sum;
-	
-	if (doubleDigit > 10) {
-		sum = 1 + doubleDigit % 10;
-	} else {
-		sum = doubleDigit;
-	}
-
-	return sum;
-}
