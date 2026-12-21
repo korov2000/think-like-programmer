@@ -17,11 +17,7 @@ function convertToInt (charGroup) {
 
 	while (charGroup.length > 0) {
 		let number = Number(charGroup[0]);
-
-		if (charGroup.length > 0) {
-			finalNumber = finalNumber * 10 + number;
-		} 
-
+		finalNumber = finalNumber * 10 + number;
 		charGroup = charGroup.slice(1);
 	}
 
