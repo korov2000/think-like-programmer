@@ -35,9 +35,10 @@ function findNumbers(message) {
 		if (message[i] !== "," && message[i] !== undefined) {
 			charGroup += message[i];
 		} else {
-			// ovdje treba nešto napraviti sa tim brojem kojeg sam prije toga 
-			// konvertirao u int
-			output.textContent += convertToInt(charGroup) + "\n";
+			let number = convertToInt(charGroup);
+			let letter = convertToChar(number, "sign");
+
+			output.textContent += letter;
 
 			// charGroup treba prazniti nakon svake obrade 
 			charGroup = "";
@@ -46,7 +47,23 @@ function findNumbers(message) {
 }
 
 // treći problem: pretvori broj u character
-
 // četvrti problem: pretvori broj u znak
+function convertToChar(number, mod) {
+	// da bi ovo mogli napraviti u JavaScript-u treba mi array character-a
+	const uppercaseLetters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+	const lowercaseLetters = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"];
+	const signs = ["!", "?", ",", ".", " ", ";", "\"", "'"];
+	let char = "";
+
+	if (mod === "uppercase") {
+		char = uppercaseLetters[number % 27 - 1];
+	} else if (mod === "lowercase") {
+		char = lowercaseLetters[number % 27 - 1];
+	} else if (mod === "sign") {
+		char = signs[number % 9 - 1];
+	}
+
+	return char;
+}
 
 // peti problem: mijenjaj mod programa
