@@ -3,6 +3,9 @@ const input = document.querySelector("#input");
 const runButton = document.querySelector("button");
 const output = document.querySelector("#output");
 
+let mod = "uppercase";
+let skipNumber = false;
+
 runButton.addEventListener("click", handleInput);
 
 function handleInput() {
@@ -36,12 +39,15 @@ function findNumbers(message) {
 			charGroup += message[i];
 		} else {
 			let number = convertToInt(charGroup);
-			let letter = convertToChar(number, "sign");
+			changeMod(number);
+			let letter = convertToChar(number, mod);
 
 			output.textContent += letter;
 
 			// charGroup treba prazniti nakon svake obrade 
 			charGroup = "";
+			// skip number treba nakon prolaza postaviti na false
+			skipNumber = false;
 		}
 	}
 }
@@ -55,11 +61,11 @@ function convertToChar(number, mod) {
 	const signs = ["!", "?", ",", ".", " ", ";", "\"", "'"];
 	let char = "";
 
-	if (mod === "uppercase") {
+	if (mod === "uppercase" && !skipNumber) {
 		char = uppercaseLetters[number % 27 - 1];
-	} else if (mod === "lowercase") {
+	} else if (mod === "lowercase" && !skipNumber) {
 		char = lowercaseLetters[number % 27 - 1];
-	} else if (mod === "sign") {
+	} else if (mod === "sign" && !skipNumber) {
 		char = signs[number % 9 - 1];
 	}
 
@@ -67,3 +73,22 @@ function convertToChar(number, mod) {
 }
 
 // peti problem: mijenjaj mod programa
+function changeMod (number) {
+	if (mod === "uppercase" && number % 27 === 0) {
+		mod = "lowercase";
+		skipNumber = true;
+		return;
+	}
+
+	if (mod === "lowercase" && number % 27 === 0) {
+		mod = "sign";
+		skipNumber = true;
+		return;
+	}
+
+	if (mod === "sign" && number % 9 === 0) {
+		mod = "uppercase";
+		skipNumber = true;
+		return;
+	}
+}
