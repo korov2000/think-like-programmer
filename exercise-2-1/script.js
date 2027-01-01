@@ -7,14 +7,15 @@ runButton.addEventListener("click", handleInput);
 
 function handleInput() {
 	output.textContent = "";
-	// const inputValue = input.value;
+	const inputValue = input.value;
 
 	// ovdje se dodaje kod
-	drawHash();
-	
+	output.textContent = drawHash();
+
 }
 // kraj podešenja
 
+// ovdje se dodaje kod
 function drawHash() {
 	let string = "";
 
@@ -22,7 +23,14 @@ function drawHash() {
 		for (let i = 0; i < 8 - j; i++) {
 			string += "#"; 
 		}
-		string += "\n";
+
+		string += "\n ";
+
+		let k = j
+		while (k > 0) {
+			string += " ";
+			k -= 2;
+		}
 	}
-	console.log(string);
+	return string;
 }
